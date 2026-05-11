@@ -1,0 +1,31 @@
+﻿id,reference,hyp_baseline,hyp_zh,hyp_en,hyp_ko_on_zh,wer_baseline,wer_zh,wer_en,en_retention_baseline,en_retention_zh_hint,switch_points,cs_density,error_type
+0,我刚刚开始record,我剛剛開始錄影,我剛剛開始錄影,I just started recording.,제가 방금 녹음을 시작했어요,0.8333,0.8333,1.0,,,0,0.0,General substitution
+1,嗯hello我的名字叫徐妍,Hello 我的名字叫徐妍,Hello 我的名字叫徐妍,"Hello, my name is Xu Yan.","안녕하세요, 제 이름은 Xu Yan입니다.",0.1111,0.1111,0.8889,,,0,0.0,General substitution
+2,嗯初次见面nice to meet you嗯,"初次见面,nice to meet you","初次见面,nice to meet you",Nice to meet you.,처음 뵙겠습니다,0.2,0.2,0.6,1.0,1.0,2,0.5,Partial substitution
+3,今天呢我非常希望能够通过这个机会去跟你make friends,今天呢我非常希望能够通过这个机会去跟你MAKE FRIENDS,今天呢我非常希望能够通过这个机会去跟你MAKE FRIENDS,"Today, I really hope to be able to make friends with you through this opportunity.",오늘 저는 이 기회를 통해 친구들과 만날 수 있었으면 좋겠습니다.,0.0,0.0,1.0,1.0,1.0,1,0.5,Partial substitution
+4,我们平时能够遇见其他stranger的机会其实不是很多所以其实这样的一个机会我还是觉得,我们平时能够遇见其他stranger的机会其实不是很多所以其实这样的一个机会我还是觉得,我们平时能够遇见其他stranger的机会其实不是很多所以其实这样的一个机会我还是觉得,We don't have a lot of opportunities to meet other strangers. So I think it's a good opportunity.,평소에 다른 스트레저를 만날 수 있는 기회가 별로 없어요. 그래서 이런 기회를 만날 수 있는 것 같아요.,0.0,0.0,1.0,,,0,0.0,Correct
+5,很honour的,Honored.,很honored,Honored.,영광입니다.,1.0,0.6667,1.0,,,0,0.0,General substitution
+6,嗯我不知道好像我不太确定你家是不是也是来自一个similar city所以,"我不知道,我不太确定你家是不是也是来自一个似乎的城市","我不知道,我不太确定你家是不是也是来自一个似乎的城市",I don't know. I'm not sure if your family is from a similar city.,제가 확신하지 못했을 것 같아요. 여러분 집은 시밀러시티에서 왔을까요?,0.2963,0.2963,0.9259,,,0,0.0,General substitution
+7,嗯接下来我们也可以再接下来我们可以讨论一下吃海鲜啊also sea food also the sea shore also the sunlight something like that,"在接下来我们也可以讨论一下吃海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,","在接下来我们也可以讨论一下吃海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,海鲜啊,","Next, we can also discuss about eating seafood, seafood, seashore, sunlight, something like that.","다음에는 해산물, 해산물 또는 햇빛을 얘기할 수 있습니다.",5.7368,5.7368,0.8684,0.0,0.0,1,0.923,EN→ZH translation
+8,我的hobby是读书,我的hobby是读书,我的hobby是读书,My hobby is reading.,제 취미는 공부를 합니다.,0.0,0.0,0.8333,,,0,0.0,Correct
+9,and我也很喜欢哈outdoor那些运动,反正我也很喜欢outdoor那些运动,反正我也很喜欢outdoor那些运动,I also like outdoor sports.,저는 밖에서 운동을 좋아합니다.,0.25,0.25,0.9167,,,0,0.0,General substitution
+10,比如说go hiking啊之类的,比如说go hiking啊之类的,比如说go hiking啊之类的,"For example, go hiking or something like that.",예를 들어 Go Hacking! 이래요.,0.0,0.0,0.7778,,,0,0.0,Correct
+11,ok嗯,"Okay, um",OK,"Okay, um","오케이, 음...",1.0,0.5,1.0,,,0,0.0,General substitution
+12,呃我我有我的其他的关于我其他的一些hobby啊,我有我的其他的关于我其他的一些好比,我有我的其他的关于我其他的一些好比,I have other hobbies.,제 다른 취미는...,0.2105,0.2105,1.0,,,0,0.0,General substitution
+13,i like i like武侠小小说超超级喜欢,"我喜歡武俠小說,超級喜歡","我喜歡武俠小說,超級喜歡","I like 武侠小说,超级喜欢。",저는 무새 작품을 좋아합니다. 정말 좋아합니다.,0.7143,0.7143,0.2857,0.0,0.0,1,0.75,English dropout
+14,i remember呃在我本科的时候我花过挺长的时间,我记得在我本科的时候我花过挺长的时间,我记得在我本科的时候我花过挺长的时间,I remember I spent a lot of time on this course.,기억나는 것은 저의 본학을 통해 꽤 오랫동안 지낸 것입니다.,0.1667,0.1667,0.8889,0.0,0.0,1,0.5,English dropout
+15,嗯对啊对啊我也很喜欢reading books,"对呀对呀,我也很喜欢读书。","对呀对呀,我也很喜欢读书。","Yeah, I also like reading books.",네 맞아요. 저는 책을 읽는 것을 좋아해요.,0.4167,0.4167,0.8333,0.0,0.0,1,0.5,English dropout
+16,看谁的呃一些novel所以你也跟我说了你喜欢看金庸的嘛,看谁的一些novel所以你也跟我说了你喜欢看金庸的嘛,看谁的一些novel所以你也跟我说了你喜欢看金庸的嘛,"So you told me that you like to watch horror movies, right?",누구의 노벨을 보고 계신가요? 그래서 너가 저랑 경영을 보고 싶다고 말했어,0.0435,0.0435,1.0,,,0,0.0,General substitution
+17,嗯actually i read i didn't read a lot of books about jin yong,"Actually, I didn't read a lot of books about Jingyong.",其实我没有读很多金庸的书,"Actually, I didn't read a lot of books about Jingyong.",사실 진용에 대한 많은 책을 읽지 않았어요,0.3333,1.0,0.3333,0.818,0.0,1,0.846,Partial substitution
+18,because嗯其实金庸他呃相对来说,因为其实经营它相对来说,因为其实经营它相对来说,Because...,왜냐면 사실 지금 이 곡을 사용해서는...,0.5,0.5,0.9167,,,0,0.0,General substitution
+19,嗯比较old,음...비싸...old,嗯...比较...old,It's a bit old.,음...비싸...old,0.75,0.0,1.0,,,0,0.0,Korean script hallucination
+20,cruel thing like武打呀,Cruel things like 武打呀,Cruel things like 武打呀,cruel things like wu da ya,"cruel things, like 武打呀",0.1667,0.1667,0.6667,0.5,0.5,1,0.667,Partial substitution
+21,like呃江湖啊,像江湖,像江湖,like Jianghu,강아지 같은 느낌?,0.6,0.6,0.8,,,0,0.0,General substitution
+22,呃something like that所以我基本上我看到小的时候看的都是一种,Something like that 所以我基本上我看到小的时候看到都是一种,Something like that 所以我基本上我看到小的时候看到都是一种,Something like that.,뭔가 그런 것. 그래서 제가 어릴때부터 봤을때는...,0.087,0.087,0.8696,1.0,1.0,2,0.333,Partial substitution
+23,love stories或者是,或者是,或者是,love stories,랩 스토리或者는,0.4,0.4,0.6,0.0,0.0,1,0.5,English dropout
+24,呃比如说关于一些神啊关于god,比如说关于一些神啊 关于GOD,比如说关于一些神啊 关于GOD,"For example, about gods and gods.",예를 들어神과 God에 대해 얘기할 수 있어요.,0.0769,0.0769,1.0,,,0,0.0,General substitution
+25,关于一些其他的奇奇怪怪的religions some something like that,关于一些其他的奇奇怪怪的religions something like that,关于一些其他的奇奇怪怪的religions something like that,"about some strange religions, something like that.",다른 이상한 종류들에 대한 이야기입니다.,0.0588,0.0588,0.7647,0.75,0.75,1,0.8,Partial substitution
+26,嗯关于玄幻类的比如说three body,關於小畫類的比如說3-body,關於小畫類的比如說3-body,"For example, three-body",예를 들어 3BODY,0.6667,0.6667,0.8333,1.0,1.0,1,0.5,Partial substitution
+27,in Chinese is 三体,"In Chinese, it's 三体.","In Chinese, it's 三体","In Chinese, it's 三体.",중국어로는 三体입니다.,0.4,0.4,0.4,0.667,0.667,1,0.75,Partial substitution
+28,嗯black forest theory,Black forest theory.,黑森的理論,Black forest theory.,블랙 포리스트,0.25,1.25,0.25,1.0,0.0,1,0.667,Partial substitution
+29,他的imagination is so good,Her imagination is so good.,他的想像力很好,Her imagination is so good.,他的 imagination is so good.,0.3333,0.8333,0.3333,1.0,0.0,1,0.75,Partial substitution

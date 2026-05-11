@@ -1,0 +1,98 @@
+# Prompts used in CSE538 Code-Switching ASR Project
+# CSE 538 — Natural Language Processing — Stony Brook University — Spring 2026
+#
+# These prompts are used at inference time only — no model training involved.
+# See CSE538_ASR_Project_Final.ipynb for full implementation context.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROMPT 1 — Initial Prompt Injection (Section 7a, Cell 25)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Purpose:
+#   Prime the Whisper decoder with a bilingual context sentence before
+#   transcription begins. Whisper is autoregressive — the first tokens it
+#   sees influence all subsequent predictions. This prompt attempts to shift
+#   the decoder's prior toward mixed-language output by establishing bilingual
+#   context before the first audio token is processed.
+#
+# How it is used in code:
+#   ZH_EN_PROMPT = '以下是普通话和英语混合的对话。 The following contains Mandarin and English.'
+#   transcribe_with_prompt(audio, sr, prompt=ZH_EN_PROMPT)
+#
+# Result:
+#   WER improved from 1.4286 to 0.8810 on a 10-sample ASCEND subset
+#   (+38.3% relative improvement on that subset). However, qualitative
+#   inspection revealed the gain came from Whisper switching to translation
+#   mode rather than genuine code-switching transcription improvement.
+#   Compared to the full 30-sample baseline WER of 0.7704, the prompted
+#   result of 0.8810 represents a 14.4% degradation overall.
+#
+# Prompt text:
+以下是普通话和英语混合的对话。 The following contains Mandarin and English.
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROMPT 2 — Synthetic Korean-Chinese CS Data Generation (Section 7e, Cell 36)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Purpose:
+#   No publicly available Korean-Chinese code-switching dataset exists.
+#   This prompt was used to generate synthetic Korean-Chinese mixed sentences
+#   following the three linguistic constraints from SwitchLingua
+#   (Xie et al., NeurIPS 2025):
+#     1. Syntactic  — switch points must be grammatically valid in both languages
+#     2. Semantic   — meaning must be consistent across the language switch
+#     3. Sociolinguistic — topics should reflect real KO-ZH bilingual contexts
+#                          (e.g. Korean students studying in China, Korean-Chinese
+#                          business settings, everyday conversation)
+#
+#   The generated sentences were converted to audio via gTTS and used as a
+#   synthetic evaluation set for the Korean-Chinese language pair.
+#
+# How it is used:
+#   Sent to an LLM (e.g. GPT or Claude) to generate the sentence list.
+#   The 10 resulting sentences are hardcoded in Cell 36 of the notebook.
+#
+# Result:
+#   10 sentences generated, all verified to contain both Korean (Hangul)
+#   and Chinese (Hanzi). Under lang=zh hint, all 10 produced Chinese output
+#   (10/10), consistent with the 100% KO→ZH conflation observed on real
+#   Zeroth Korean samples (30/30).
+#
+# Prompt text:
+Generate 10 realistic Korean-Chinese code-switching sentences.
+These should sound like a Korean person who also speaks Mandarin
+mixing both languages naturally in conversation.
+
+Rules:
+- Each sentence must contain both Korean (Hangul) and Chinese (Hanzi)
+- Switches should happen at natural word or phrase boundaries
+- Topics: daily life, studying, food, travel, work
+- Format: one sentence per line, no numbering
+- Follow three linguistic constraints:
+  1. Syntactic: switch points must be grammatically valid in both languages
+  2. Semantic: meaning must be consistent across the switch
+  3. Sociolinguistic: topics should reflect real KO-ZH bilingual contexts
+
+Example output:
+오늘 날씨가 太好了 진짜
+我今天 수업이 너무 많아서 累死了
+이 음식 味道不错 맞지?
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Generated sentences used in the notebook (Section 7e)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# The following 10 sentences were generated using Prompt 2 and are
+# hardcoded in Cell 36 of CSE538_ASR_Project_Final.ipynb:
+#
+#   [0] 오늘 날씨가 太好了 진짜
+#   [1] 我今天 수업이 너무 많아서 累死了
+#   [2] 이 음식 味道不错 맞지?
+#   [3] 내일 考试 있어서 지금 공부해
+#   [4] 北京에서 살면서 한국 음식이 너무 그리워
+#   [5] 我们 같이 공부할까? 图书馆으로 가자
+#   [6] 오늘 회의에서 他说的 말 이해 못 했어
+#   [7] 이 영화 真的很好看 꼭 봐
+#   [8] 我的韩国朋友 한국어를 정말 잘 해
+#   [9] 방학에 上海 가서 친구 만나려고

@@ -1,0 +1,9 @@
+﻿Dataset,System,WER,CER,N
+ASCEND (ZH-EN),Baseline,0.7704,0.5684,30
+ASCEND (ZH-EN),lang=zh,0.801,0.6297,30
+ASCEND (ZH-EN),lang=en,0.8342,0.6383,30
+ASCEND (ZH-EN),lang=ko(x),0.9592,0.823,30
+Zeroth KO,Baseline,0.0646,0.0446,30
+Zeroth KO,lang=ko,0.0646,0.0446,30
+Zeroth KO,lang=en,1.2514,1.7316,30
+Zeroth KO,lang=zh(x),1.0097,1.2905,30
