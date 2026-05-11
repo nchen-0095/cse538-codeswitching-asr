@@ -275,3 +275,134 @@ run_dataset_demo()                    # no upload needed — uses ASCEND sample
 ---
 
 *CSE 538 · Stony Brook University · College of Engineering and Applied Sciences · Spring 2026*
+
+---
+
+## How to Replicate This Project From Scratch
+
+This section walks through exactly how to reproduce every result in the notebook, from cloning the repo to running the demo.
+
+### Step 1 — Clone the repository
+
+```bash
+git clone https://github.com/nchen-0095/cse538-codeswitching-asr.git
+cd cse538-codeswitching-asr
+```
+
+### Step 2 — Open in Google Colab (recommended)
+
+1. Go to [https://colab.research.google.com](https://colab.research.google.com)
+2. Click **File → Upload notebook**
+3. Select `CSE538_ASR_Project_Final.ipynb`
+4. Click **Runtime → Change runtime type → T4 GPU**
+
+> GPU is strongly recommended. All 240 Whisper inference calls take ~20 minutes on T4. On CPU it takes several hours.
+
+### Step 3 — Run the notebook top to bottom
+
+Click **Runtime → Run all**, or run each cell in order manually. Every section depends on variables from the cells above it — do not skip cells.
+
+If you want a quick test before running the full pipeline, set `N = 10` in **Cell 14** and **Cell 16** before running. This reduces inference to ~5 minutes and gives you a representative sample of results.
+
+### Step 4 — Datasets load automatically
+
+No manual downloads needed. ASCEND and Zeroth Korean are pulled from HuggingFace automatically when Cells 5 and 8 run:
+
+```python
+ascend_raw   = load_dataset('CAiRE/ASCEND', split='train')
+zeroth_ko    = load_dataset('Bingsu/zeroth-korean', split='test')
+```
+
+The first run may take 2-3 minutes to download. Subsequent runs use the cached version.
+
+### Step 5 — Whisper model loads automatically
+
+Cell 10 downloads `openai/whisper-medium` from HuggingFace (~1.5GB). This happens once and is cached for the session:
+
+```python
+asr = pipeline('automatic-speech-recognition', model='openai/whisper-medium', device=device)
+```
+
+### Step 6 — Run baseline evaluation
+
+- **Cell 14** — runs Whisper on 30 ASCEND samples under 4 conditions (baseline, lang=zh, lang=en, lang=ko cross probe)
+- **Cell 16** — runs Whisper on 30 Zeroth Korean samples under 4 conditions
+- **Cell 19** — computes WER and CER for all conditions
+
+After Cell 19 you will have the full results table matching the numbers in the paper.
+
+### Step 7 — Run improvement techniques
+
+Run these cells in order after the baseline cells:
+
+| Technique | Cell | What it does |
+|-----------|------|--------------|
+| Prompt injection | 25 | Tests bilingual context prompt on 10 ASCEND samples |
+| Repetition penalty | 28 | Tests `no_repeat_ngram_size=3` on 30 Korean samples |
+| Audio segment splicing | 30 | Tests silence-boundary splitting on 10 ASCEND samples |
+| Synthetic KO-ZH data | 36, 37 | Generates 10 KO-ZH sentences via gTTS and runs Whisper |
+| SAER metric | 39, 40, 41 | Loads sentence embedder and computes SAER for all conditions |
+
+### Step 8 — Generate all 8 figures
+
+Run **Cell 46** first (shared style settings), then **Cells 47-54** in order.
+
+> **Note:** Cell 53 (fig7) requires Section 7e to have run first. Cell 54 (fig8) requires Section 7f to have run first.
+
+Figures save as PNG files in the current working directory:
+
+```
+fig1_wer_cer.png
+fig2_error_types.png
+fig3_cjk_confusion.png
+fig4_wer_distribution.png
+fig5_english_retention.png
+fig6_switch_complexity.png
+fig7_synthetic_ko_zh.png
+fig8_saer_comparison.png
+```
+
+### Step 9 — Export results to CSV
+
+Run **Cell 56**. This saves four CSV files:
+
+```
+ascend_results.csv           — per-sample ASCEND transcriptions + error labels
+korean_results.csv           — per-sample Korean transcriptions + CJK confusion flags
+ko_zh_synthetic_results.csv  — synthetic KO-ZH evaluation
+summary_metrics.csv          — aggregate WER/CER table
+```
+
+### Step 10 — Run the demo on your own audio
+
+Upload your audio files to Colab using the **folder icon** on the left sidebar, then run **Cell 62**:
+
+```python
+run_all_demos()                       # runs all 9 uploaded files
+run_single_demo('zh_en_sample1.mp3')  # runs one specific file
+run_dataset_demo()                    # uses ASCEND sample if nothing uploaded
+```
+
+Each call plays the audio, runs all four Whisper conditions, and prints the transcription and detected scripts for each condition.
+
+> If you have not recorded the audio files yet, `run_dataset_demo()` works immediately with no upload — it pulls a sample directly from the ASCEND dataset.
+
+### Expected output after full run
+
+```
+ASCEND baseline WER:    0.7704
+ASCEND lang=zh WER:     0.8010   (+4.0% — worse than baseline)
+ASCEND lang=en WER:     0.8342
+ASCEND lang=ko WER:     0.9592
+
+Korean baseline WER:    0.0646
+Korean lang=ko WER:     0.0646   (identical)
+Korean lang=en WER:     1.2514   (hallucination)
+Korean lang=zh WER:     1.0097
+
+ZH hint on KO audio → Chinese output: 30/30 (100%)
+KO hint on ZH audio → Korean output:  28/30 (93%)
+
+Baseline SAER: 0.5428  vs  WER: 0.7704
+Repetition loops fixed: 4/4
+```
